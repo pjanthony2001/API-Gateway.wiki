@@ -76,4 +76,4 @@ g, err := generic.JSONThriftGeneric(p)
 ```
 which will be the interface definition language (IDL) that the Kitex client will use.
 
-Then we do `genericclient.NewClient(...)` to create a new Kitex client to communicate with the backend, where the first argument is the name of the client, the second is `g` which defines the IDL, the third is the service registry and discovery service (Nacos) to use, and the last is the load balancer to use. We have decided to use round robin load balancing as the way to distribute requests efficiently to the backend. 
+Then, we have `genericclient.NewClient(...)` to create a new Kitex client to communicate with the backend, where the first argument is the name of the client, the second is `g` which defines the IDL, the third is the service registry and discovery service (Nacos) to use, and the last is the load balancer to use. We have decided to use round robin load balancing as the way to distribute requests efficiently to the backend. 
