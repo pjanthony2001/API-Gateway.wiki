@@ -28,3 +28,5 @@ Then, `err = c.BindAndValidate(&req)` validates the formatting of the HTTP reque
 
 
 ## Setting up Kitex Client
+
+Next, we will need to set up the Kitex client, in the same GO file as above, to send the request payload to the backend Kitex servers.
