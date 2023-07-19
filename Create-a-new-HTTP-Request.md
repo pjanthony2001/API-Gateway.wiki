@@ -91,4 +91,23 @@ func ParseRequest(Message string) (json string) {
 	return fmt.Sprintf("{\"Msg\" : \"%s\"}", Message)
 }
 ```
-`"ExampleMethod"` is the name of the method to call, and the last argument is the JSON to be sent to as an argument to the `"ExampleMethod"`.
+`"ExampleMethod"` is the name of the method to call, and the last argument is the JSON to be sent to as an argument to the method.
+
+To process the response, we unmarshall it:
+
+```
+var responseData map[string]interface{}
+err = jsoniter.Unmarshal([]byte(respRpc.(string)), &responseData)
+```
+Finally, we have to return the response to the client that made the HTTP Request:
+
+```
+Message := responseData["Msg"].(string)
+
+resp := &api.Response{
+	Message: Message,
+	Flag:    req.GetFlag(),
+}
+c.JSON(consts.StatusOK, resp)
+```
+
