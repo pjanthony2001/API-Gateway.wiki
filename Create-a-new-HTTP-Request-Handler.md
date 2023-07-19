@@ -52,7 +52,7 @@ func Echo(ctx context.Context, c *app.RequestContext) {
 		panic(err)
 	}
 
-	// NACOS SERVER CONFIG
+	// NACOS SERVER CONFIG that is LEFT OUT
 
 	cli, err := genericclient.NewClient(
 		"ExampleService",
