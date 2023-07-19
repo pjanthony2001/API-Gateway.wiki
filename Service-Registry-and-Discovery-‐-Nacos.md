@@ -84,3 +84,15 @@ cli, err := clients.NewNamingClient(
 	},
 )
 ```
+
+This Nacos Client is then used to set up the Kitex server:
+
+```
+svr := genericserver.NewServer(
+	new(GenericServiceImpl),
+	g,
+	server.WithServerBasicInfo(&rpcinfo.EndpointBasicInfo{ServiceName: "ExampleService"}),
+	server.WithServiceAddr(add),
+	server.WithRegistry(registry.NewNacosRegistry(cli)),
+)
+```
