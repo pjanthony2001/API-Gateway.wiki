@@ -43,9 +43,6 @@ func Echo(ctx context.Context, c *app.RequestContext) {
 		return
 	}
 
-	fmt.Println(req.GetFlag())
-	fmt.Println(req.GetMessage())
-
 	p, err := generic.NewThriftFileProvider("../idl/example_service.thrift")
 	if err != nil {
 		panic(err)
@@ -55,32 +52,7 @@ func Echo(ctx context.Context, c *app.RequestContext) {
 		panic(err)
 	}
 
-	// the nacos server config
-	sc := []constant.ServerConfig{
-		*constant.NewServerConfig("127.0.0.1", 8848),
-	}
-
-	// the nacos client config
-	cc := constant.ClientConfig{
-		NamespaceId:         "public",
-		TimeoutMs:           5000,
-		NotLoadCacheAtStart: true,
-		LogDir:              "/tmp/nacos/log",
-		CacheDir:            "/tmp/nacos/cache",
-		LogLevel:            "info",
-		Username:            "your-name",
-		Password:            "your-password",
-	}
-
-	naco_client, err := clients.NewNamingClient(
-		vo.NacosClientParam{
-			ClientConfig:  &cc,
-			ServerConfigs: sc,
-		},
-	)
-	if err != nil {
-		panic(err)
-	}
+	// NACOS SERVER CONFIG
 
 	cli, err := genericclient.NewClient(
 		"ExampleService",
