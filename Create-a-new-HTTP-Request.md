@@ -65,3 +65,5 @@ func Echo(ctx context.Context, c *app.RequestContext) {
 		panic(err)
 	}
 ```
+
+In the code above, the code to set up the service registry and discovery service (Nacos) has been left out for brevity. For elaboration, visit the service   registry and discovery wiki.
