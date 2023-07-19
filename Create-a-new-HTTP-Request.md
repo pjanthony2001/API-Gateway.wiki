@@ -86,3 +86,8 @@ To send the request to the Backend using Generic call, we then have:
 ```
 respRpc, err := cli.GenericCall(ctx, "ExampleMethod", ParseRequest(req.Get"FieldName"()))
 ```
+```
+func ParseRequest(Message string) (json string) {
+	return fmt.Sprintf("{\"Msg\" : \"%s\"}", Message)
+}
+```
