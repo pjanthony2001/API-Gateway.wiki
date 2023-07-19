@@ -6,3 +6,12 @@ This page can be broadly separated into 2 parts - Service Discovery to be implem
 
 ## Service Discovery for Hertz
 
+Firstly, navigate to hertz-server/biz/handler/api/*.go, then we set up the Nacos server config:
+
+```
+sc := []constant.ServerConfig{
+	*constant.NewServerConfig("127.0.0.1", 8848),
+}
+```
+
+where the first argument is IP for the server to be hosted at, and the second is the port number.
