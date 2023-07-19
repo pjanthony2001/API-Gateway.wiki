@@ -66,7 +66,7 @@ func Echo(ctx context.Context, c *app.RequestContext) {
 	}
 ```
 
-In the code above, the service registry and discovery service (Nacos) set up has been left out for brevity. For elaboration, visit the service   registry and discovery wiki page [here](https://github.com/pjanthony2001/API-Gateway/wiki/Nacos-%E2%80%90-Service-Registry-and-Discovery).
+In the code above, the service registry and discovery service (Nacos) set up has been left out for brevity. For elaboration after, visit the service   registry and discovery wiki page [here](https://github.com/pjanthony2001/API-Gateway/wiki/Nacos-%E2%80%90-Service-Registry-and-Discovery).
 
 Before setting up the Kitex client, we have:
 
