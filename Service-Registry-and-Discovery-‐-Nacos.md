@@ -60,27 +60,27 @@ Navigate to */kitex_service/server.go.
 As shown above, we once again set up the Nacos Client:
 
 ```
-	// the nacos server config
-	sc := []constant.ServerConfig{
-		*constant.NewServerConfig("127.0.0.1", 8848),
-	}
+// the nacos server config
+sc := []constant.ServerConfig{
+	*constant.NewServerConfig("127.0.0.1", 8848),
+}
 
-	// the nacos client config
-	cc := constant.ClientConfig{
-		NamespaceId:         "public",
-		TimeoutMs:           5000,
-		NotLoadCacheAtStart: true,
-		LogDir:              "/tmp/nacos/log",
-		CacheDir:            "/tmp/nacos/cache",
-		LogLevel:            "info",
-		Username:            "your-name",
-		Password:            "your-password",
-	}
+// the nacos client config
+cc := constant.ClientConfig{
+	NamespaceId:         "public",
+	TimeoutMs:           5000,
+	NotLoadCacheAtStart: true,
+	LogDir:              "/tmp/nacos/log",
+	CacheDir:            "/tmp/nacos/cache",
+	LogLevel:            "info",
+	Username:            "your-name",
+	Password:            "your-password",
+}
 
-	cli, err := clients.NewNamingClient(
-		vo.NacosClientParam{
-			ClientConfig:  &cc,
-			ServerConfigs: sc,
-		},
-	)
+cli, err := clients.NewNamingClient(
+	vo.NacosClientParam{
+		ClientConfig:  &cc,
+		ServerConfigs: sc,
+	},
+)
 ```
