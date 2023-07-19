@@ -17,4 +17,4 @@ func Echo(ctx context.Context, c *app.RequestContext) {
 
 ```
 
-Above the function, add `//@router "Relative URL" "[HTTP Method"]` to assign the function to handling the HTTP requests of the specified method and URL. In the example, the function Echo handles GET requests to `*/echo/query`.
+Add `//@router "Relative URL" "[HTTP Method"]` to assign the function to handling the HTTP requests of the specified method and URL. In the example, the function Echo handles GET requests to `*/echo/query`.
