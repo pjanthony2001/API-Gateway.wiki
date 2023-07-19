@@ -67,3 +67,13 @@ func Echo(ctx context.Context, c *app.RequestContext) {
 ```
 
 In the code above, the service registry and discovery service (Nacos) set up has been left out for brevity. For elaboration, visit the service   registry and discovery wiki page here.
+
+Before setting up the Kitex client, we have:
+
+```
+p, err := generic.NewThriftFileProvider("../idl/example_service.thrift")
+g, err := generic.JSONThriftGeneric(p)
+```
+which will be the interface definition language (IDL) that the Kitex client will use.
+
+Then we do `genericclient.NewClient(...)` to create a new Kitex client to communicate with the backend, where the first argument is the name of the client, the second is `g` which defines the IDL, the third is the service registry and discovery service (Nacos) to use, and the last is the load balancer to use. We have decided to use round robin load balancing as the way to distribute requests efficiently to the backend. 
