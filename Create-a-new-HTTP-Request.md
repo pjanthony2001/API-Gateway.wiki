@@ -27,6 +27,6 @@ Add `// @router "Relative URL" ["HTTP Method"]` to assign the function to handli
 Then, `err = c.BindAndValidate(&req)` validates the formatting of the HTTP request, before assigning the attached JSON to `var req api.Request`. This information can be accessed by `req.Get"fieldName"`.
 
 
-## Setting up Kitex Client
+## Setting up the Kitex Client
 
 Next, we will need to set up the Kitex client to send the request payload to the backend Kitex servers.
