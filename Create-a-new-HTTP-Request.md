@@ -66,4 +66,4 @@ func Echo(ctx context.Context, c *app.RequestContext) {
 	}
 ```
 
-In the code above, the the service registry and discovery service (Nacos) set up has been left out for brevity. For elaboration, visit the service   registry and discovery wiki page.
+In the code above, the the service registry and discovery service (Nacos) set up has been left out for brevity. For elaboration, visit the service   registry and discovery wiki page here.
