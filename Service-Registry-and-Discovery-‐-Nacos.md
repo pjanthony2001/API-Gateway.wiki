@@ -57,7 +57,7 @@ cli, err := genericclient.NewClient(
 
 Navigate to */kitex_service/server.go.
 
-As explained above, we once again set up the Nacos Client:
+As explained above, we again set up the Nacos Client:
 
 ```
 // the nacos server config
