@@ -41,3 +41,14 @@ naco_client, err := clients.NewNamingClient(
 	},
 )
 ```
+
+This Nacos client is used in the Kitex Generic Client as such, and as referenced in "Create a HTTP Request Method":
+
+```
+cli, err := genericclient.NewClient(
+	"ExampleService",
+	g,
+	client.WithResolver(resolver.NewNacosResolver(naco_client)),
+	client.WithLoadBalancer(loadbalance.NewWeightedBalancer()),
+)
+```
