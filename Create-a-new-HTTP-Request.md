@@ -91,3 +91,4 @@ func ParseRequest(Message string) (json string) {
 	return fmt.Sprintf("{\"Msg\" : \"%s\"}", Message)
 }
 ```
+"ExampleMethod" is the name of the method to call, and the last argument is the JSON to be sent to as an argument to the "ExampleMethod".
