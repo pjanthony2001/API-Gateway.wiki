@@ -6,7 +6,7 @@ This page can be broadly separated into 2 parts - Service Discovery to be implem
 
 ## Service Discovery for Hertz
 
-Firstly, navigate to hertz-server/biz/handler/api/*.go, then we set up the Nacos server config:
+Firstly, navigate to hertz-server/biz/handler/api/*.go, then we set up the Nacos Server Config:
 
 ```
 sc := []constant.ServerConfig{
@@ -15,3 +15,29 @@ sc := []constant.ServerConfig{
 ```
 
 where the first argument is IP for the server to be hosted at, and the second is the port number.
+
+Then, we set up the Nacos Client Config:
+
+```
+	cc := constant.ClientConfig{
+		NamespaceId:         "public",
+		TimeoutMs:           5000,
+		NotLoadCacheAtStart: true,
+		LogDir:              "/tmp/nacos/log",
+		CacheDir:            "/tmp/nacos/cache",
+		LogLevel:            "info",
+		Username:            "your-name",
+		Password:            "your-password",
+	}
+```
+
+Finally, we use both Configs to set up the Nacos Client:
+
+```
+naco_client, err := clients.NewNamingClient(
+	vo.NacosClientParam{
+		ClientConfig:  &cc,
+		ServerConfigs: sc,
+	},
+)
+```
