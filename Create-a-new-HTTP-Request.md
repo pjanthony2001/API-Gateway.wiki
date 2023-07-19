@@ -2,6 +2,7 @@ This page will explain how to configure the API Gateway to accept a new HTTP req
 
 ## Getting HTTP Request Data
 
+
 Firstly, navigate to `hertz-server/biz/handler/api/*.go`, then create a new function. For example,
 
 ```
@@ -21,6 +22,7 @@ func Echo(ctx context.Context, c *app.RequestContext) {
 ```
 
 Add `// @router "Relative URL" ["HTTP Method"]` to assign the function to handling the HTTP requests of the specified method and URL. In the example, the function Echo handles GET requests to `*/echo/query`.
+
 
 Then, `err = c.BindAndValidate(&req)` validates the formatting of the HTTP request, before assigning the attached JSON to `var req api.Request`. This information can be accessed by `req.Get"fieldName"`.
 
