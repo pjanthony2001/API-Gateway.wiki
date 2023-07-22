@@ -6,7 +6,7 @@ For a more comprehensive overview on Thrift, refer to the [Thrift Docs](https://
 
 Structs are composed of fields, and serve as the basic building blocks of the Thrift IDL. 
 
-For example, in the case of API-Gateway, we want `Request`s to have a message (`string`) and a flag (`32-bit integer`), so we have:
+For example, in the case of API-Gateway, we want `Request` to have a message (of type `string`) and a flag (of type `32-bit integer`), so we have:
 
 ```
 struct Request {
