@@ -23,11 +23,11 @@ struct Response {
     2 : i32 Flag
 }
 ```
-These structures can be altered as desired, and fields of different types can be utilized. Refer to the [Thrift Docs on Fields](https://thrift.apache.org/docs/idl.html#field) and [Thrift Docs on Types](https://thrift.apache.org/docs/idl.html#types) for more information. 
+These structures can be altered as desired, and fields of different types can be utilized. Refer to the [Thrift Docs on Fields](https://thrift.apache.org/docs/idl.html#field) and [Thrift Docs on Types](https://thrift.apache.org/docs/types) for more information. 
 
 ## Services
 
-In general, services are defined with a service name and methods that define service functionality. Refer to the [Thrift Docs on Functions](https://thrift.apache.org/docs/idl#functions) for more information on method definition. As such, we define the service `Echo` as follows:
+In general, services are defined with a service name and methods that provide service functionality. Each method is defined with a `FunctionType` and an input `Field`. Refer to the [Thrift Docs on Functions](https://thrift.apache.org/docs/idl#functions) for more information on method definition. For the API-Gateway, we define the service `Echo` as follows:
 
 ```
 service Echo {
@@ -35,5 +35,8 @@ service Echo {
 }
 ```
 
-with the additional parameter `(api.get="echo/query")` to define the HTTP routing for this particular method `echo`.
+with the additional parameter `(api.get="echo/query")` to define the HTTP routing for the method `echo`.
 
+### Generating Code
+
+With the Thrift IDL file complete, one can generate code for Hertz using the `hz` command, as seen in [hz(thrift) Docs](https://www.cloudwego.io/docs/hertz/tutorials/toolkit/usage/usage-thrift/). 
