@@ -37,6 +37,6 @@ service Echo {
 
 with the additional parameter `(api.get="echo/query")` to define the HTTP routing for the method `echo`.
 
-### Generating Code
+## Generating Code
 
 With the Thrift IDL file complete, one can generate code for Hertz using the `hz` command, as seen in [hz(thrift) Docs](https://www.cloudwego.io/docs/hertz/tutorials/toolkit/usage/usage-thrift/). 
