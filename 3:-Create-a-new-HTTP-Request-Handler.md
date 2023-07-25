@@ -21,7 +21,7 @@ func Echo(ctx context.Context, c *app.RequestContext) {
 }
 ```
 
-Add `// @router "Relative URL" ["HTTP Method"]` to assign the function to handling the HTTP requests of the specified method and URL. In the example, the function Echo handles GET requests to `*/echo/query`.
+The `// @router "Relative URL" ["HTTP Method"]` indicates that the function handles HTTP requests of the specified method and URL, as defined by the Thrift IDL. In the example, the function Echo handles GET requests to `*/echo/query`.
 
 
 Then, `err = c.BindAndValidate(&req)` validates the formatting of the HTTP request, before assigning the attached JSON to `var req api.Request`. This information can be accessed by `req.Get"fieldName"()`.
