@@ -1,4 +1,4 @@
-This page will explain how to use Thrift with reference to API-Gateway, specifically the .
+This page will explain how to use Thrift with reference to API-Gateway.
 
 For a more comprehensive overview on Thrift, refer to the [Thrift Docs](https://thrift.apache.org/docs/).
 
